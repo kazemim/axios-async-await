@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>axios + async/await</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+</head>
+
+<body>
+    <h1>axios with async / await</h1>
+
+
+    <script>
+
+        async function getPosts() {
+
+            try {
+                const response = await axios.get('https://jsonplaceholder.typicode.com/posts');
+                console.log(response.data);
+
+            } catch (error) {
+                console.log(error);
+
+            }
+        }
+        // ***************************************************** post  ******************************************
+        async function createPost() {
+
+            try {
+                const response = await axios.post('https://jsonplaceholder.typicode.com/posts', {
+                    userId: 1,
+                    id: 101,
+                    title: "new title",
+                    body: "new body"
+                });
+                console.log(response.data);
+
+            } catch (error) {
+                console.log(error);
+
+            }
+        }
+        // ********************************************* update  ******************************************
+
+        async function updatePost() {
+
+            try {
+                const response = await axios.put('https://jsonplaceholder.typicode.com/posts/1', {
+                    userId: 1,
+                    id: 1,
+                    title: "update title",
+                    body: "update body"
+                });
+                console.log(response.data);
+
+            } catch (error) {
+                console.log(error);
+
+            }
+        }
+        // ************************************************ delete  ******************************************
+        async function deletePost() {
+
+            try {
+                const response = await axios.delete('https://jsonplaceholder.typicode.com/posts/1');
+                console.log(response.data);
+
+            } catch (error) {
+                console.log(error);
+
+            }
+        }
+        // ---------------------------------------------------------------------------------------------
+        getPosts();
+        // createPost();
+        // updatePost();
+        // deletePost();
+
+
+    </script>
+</body>
+
+</html>
